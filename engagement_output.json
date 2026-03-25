@@ -1,0 +1,26 @@
+{
+  "summary": {
+    "engagement_timeline": [
+      {
+        "timestamp": 0,
+        "engagement_score": 0.6,
+        "zones": {
+          "R1C1": 2,
+          "R2C3": 1
+        }
+      },
+      {
+        "timestamp": 6,
+        "engagement_score": 0.4,
+        "zones": {
+          "R1C2": 1
+        }
+      }
+    ],
+    "zone_engagement": {
+      "R1C1": 5,
+      "R2C3": 3,
+      "R1C2": 2
+    }
+  }
+}

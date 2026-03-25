@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Engagement Report</title>
+    <style>
+        body { font-family: Arial; margin: 20px; }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(6, 60px);
+            gap: 5px;
+        }
+        .cell {
+            width: 60px;
+            height: 60px;
+            text-align: center;
+            line-height: 60px;
+            color: white;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<h2>📊 Engagement Timeline</h2>
+<canvas id="chart" width="600" height="200"></canvas>
+
+<h2>🔥 Heatmap</h2>
+<div class="grid" id="heatmap"></div>
+
+<script>
+fetch('engagement_output.json')
+.then(res => res.json())
+.then(data => {
+    const timeline = data.summary.engagement_timeline;
+    const zones = data.summary.zone_engagement;
+
+    const canvas = document.getElementById("chart");
+    const ctx = canvas.getContext("2d");
+
+    ctx.beginPath();
+    timeline.forEach((p, i) => {
+        let x = i * 60;
+        let y = 200 - (p.engagement_score * 180);
+        ctx.lineTo(x, y);
+    });
+    ctx.stroke();
+
+    const heatmap = document.getElementById("heatmap");
+
+    for (let r = 1; r <= 4; r++) {
+        for (let c = 1; c <= 6; c++) {
+            let id = `R${r}C${c}`;
+            let val = zones[id] || 0;
+
+            let intensity = Math.min(val / 10, 1);
+            let color = `rgba(255,0,0,${intensity})`;
+
+            let div = document.createElement("div");
+            div.className = "cell";
+            div.style.background = color;
+            div.innerText = val;
+
+            heatmap.appendChild(div);
+        }
+    }
+});
+</script>
+
+</body>
+</html>
